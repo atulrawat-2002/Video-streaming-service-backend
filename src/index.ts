@@ -1,17 +1,13 @@
 import express from "express";
-import type {Express, Request, Response} from "express";
+import type {Express } from "express";
+import { PORT } from "./configs/server.config.js";
+import apiRoutes from "./routes/index.js";
 
 
 const app: Express = express();
 
-app.get('/ping', (req: Request, res: Response) => {
-    const x = req;
-    console.log(x, "this is the value of request object");
-    res.json({
-        message: "Hello from server"
-    })
-})
+app.use('/api', apiRoutes);
 
-app.listen(3000, () => {
+app.listen(PORT, () => {
     console.log("App is listening on port no. ", 3000);
 })
